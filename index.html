@@ -1,19 +1,1141 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>Antigravity Finance AI - Expense & Budget Tracker</title>
-    <!-- Google Fonts: Outfit & Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <meta name="description" content="AI-powered personal finance assistant to track expenses, monitor budgets, and gain automated insights." />
-    <script type="module" crossorigin src="/assets/index-B1ufMojr.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-WgbEOV3M.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Expense Balance Tracker</title>
+  
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Antigravity Premium Design System - Single-Page Expense Limit Tracker */
+    :root {
+      --bg-primary: #05070c; /* Space Black */
+      --bg-secondary: rgba(13, 18, 30, 0.75); /* Deep translucent card */
+      --bg-tertiary: rgba(17, 24, 39, 0.6); /* Translucent input fields */
+      
+      --glass-border: rgba(255, 255, 255, 0.07);
+      --glass-border-hover: rgba(255, 255, 255, 0.15);
+      
+      --text-primary: #f8fafc; /* Slate White */
+      --text-secondary: #94a3b8; /* Cool Grey */
+      --text-muted: #64748b; /* Slate Grey */
+      
+      --accent-primary: #6366f1; /* Neon Indigo */
+      --accent-primary-glow: rgba(99, 102, 241, 0.25);
+      --accent-secondary: #c084fc; /* Neon Purple */
+      --accent-secondary-glow: rgba(192, 132, 252, 0.25);
+      
+      --accent-success: #34d399; /* Neon Mint */
+      --accent-danger: #fb7185; /* Neon Coral */
+      --accent-warning: #fbbf24; /* Neon Amber */
+      
+      --card-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.75), 0 0 50px rgba(99, 102, 241, 0.04);
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-display: 'Outfit', sans-serif;
+      
+      --border-radius-md: 14px;
+      --border-radius-lg: 22px;
+      --transition-smooth: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-snappy: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      background-image: 
+        radial-gradient(at 10% 20%, rgba(99, 102, 241, 0.08) 0px, transparent 50%),
+        radial-gradient(at 90% 80%, rgba(192, 132, 252, 0.08) 0px, transparent 50%),
+        radial-gradient(at 50% 50%, rgba(52, 211, 153, 0.02) 0px, transparent 70%);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 2rem 1rem;
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--glass-border);
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--text-muted);
+    }
+
+    /* Premium Mobile Console Frame */
+    .tracker-console {
+      width: 100%;
+      max-width: 450px;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--border-radius-lg);
+      box-shadow: var(--card-shadow);
+      padding: 2.25rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      z-index: 1;
+    }
+
+    /* Internal light overlay */
+    .tracker-console::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 250px;
+      height: 250px;
+      background: radial-gradient(circle, var(--accent-primary-glow) 0%, transparent 70%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo-text {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.35rem;
+      background: linear-gradient(135deg, #ffffff 40%, var(--accent-primary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent-success);
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 0 8px var(--accent-success);
+      animation: pulse 1.8s infinite alternate;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); opacity: 0.5; }
+      100% { transform: scale(1.15); opacity: 1; }
+    }
+
+    /* Balance Hero Plate */
+    .balance-hero {
+      text-align: center;
+      padding: 1.75rem 1.25rem;
+      border-radius: var(--border-radius-md);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0.005) 100%);
+      border: 1px solid var(--glass-border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .balance-hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--glass-border-hover), transparent);
+    }
+
+    .balance-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-secondary);
+      margin-bottom: 0.65rem;
+      font-weight: 600;
+    }
+
+    .balance-amount {
+      font-family: var(--font-display);
+      font-size: 3.25rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 0.85rem;
+      background: linear-gradient(135deg, #ffffff 40%, #c7d2fe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.03em;
+    }
+
+    /* Sleek Progress Bar */
+    .progress-container {
+      width: 100%;
+      height: 5px;
+      background-color: rgba(255, 255, 255, 0.04);
+      border-radius: 50px;
+      overflow: hidden;
+      margin-bottom: 0.85rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+      border-radius: 50px;
+      transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 0 10px rgba(99, 102, 241, 0.3);
+    }
+
+    .balance-subtext {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Stat row cards */
+    .stat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    .stat-card {
+      padding: 0.85rem 1.15rem;
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--border-radius-md);
+      transition: var(--transition-smooth);
+    }
+
+    .stat-card:hover {
+      border-color: var(--glass-border-hover);
+      transform: translateY(-1px);
+    }
+
+    .stat-label {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.25rem;
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* Preset buttons styling */
+    .preset-pill {
+      background-color: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--glass-border);
+      padding: 0.35rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-weight: 500;
+      transition: var(--transition-snappy);
+    }
+
+    .preset-pill:hover {
+      background-color: var(--accent-primary-glow);
+      color: var(--text-primary);
+      border-color: var(--accent-primary);
+      transform: scale(1.02);
+    }
+
+    /* Forms & inputs customization */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .form-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: -0.01em;
+    }
+
+    .form-input {
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--border-radius-md);
+      padding: 0.75rem 0.95rem;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      transition: var(--transition-smooth);
+    }
+
+    .form-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .form-input:focus {
+      border-color: rgba(99, 102, 241, 0.5);
+      box-shadow: 0 0 16px rgba(99, 102, 241, 0.18);
+      background-color: rgba(17, 24, 39, 0.75);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    /* Buttons styling */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.75rem 1.25rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      border-radius: var(--border-radius-md);
+      border: none;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+      color: white;
+      box-shadow: 0 4px 20px rgba(99, 102, 241, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(99, 102, 241, 0.35);
+    }
+
+    .btn-secondary {
+      background-color: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.06);
+      border-color: var(--glass-border-hover);
+    }
+
+    .btn-danger {
+      background-color: rgba(251, 113, 133, 0.12);
+      color: var(--accent-danger);
+      padding: 0.35rem 0.65rem;
+      font-size: 0.75rem;
+    }
+
+    .btn-danger:hover {
+      background-color: var(--accent-danger);
+      color: white;
+    }
+
+    /* Deduction History list with entrance animations */
+    .history-container {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      max-height: 240px;
+      overflow-y: auto;
+      padding-right: 0.25rem;
+    }
+
+    @keyframes itemSlideIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 1.15rem;
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--border-radius-md);
+      transition: var(--transition-smooth);
+      animation: itemSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .history-item:hover {
+      border-color: var(--glass-border-hover);
+      background-color: rgba(255, 255, 255, 0.01);
+      transform: translateX(2px);
+    }
+
+    .history-details {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .history-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .history-subtext {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .history-amount {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* Modals overlays styling */
+    .dialog-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(3, 5, 10, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .dialog-box {
+      background-color: #0b0f19;
+      border: 1px solid var(--glass-border);
+      border-radius: var(--border-radius-lg);
+      box-shadow: 0 30px 70px rgba(0,0,0,0.8);
+      padding: 1.75rem;
+      width: 100%;
+      max-width: 380px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      animation: dialogZoomIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes dialogZoomIn {
+      from { transform: scale(0.96); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* PDF Print styling */
+    #print-statement {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: none !important;
+        background-color: white !important;
+        color: black !important;
+        padding: 0 !important;
+      }
+      
+      .tracker-console, .dialog-backdrop {
+        display: none !important;
+      }
+      
+      #print-statement {
+        display: block !important;
+        width: 100% !important;
+        color: black !important;
+        padding: 2.5cm 2cm !important;
+      }
+      
+      #print-statement table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 25px;
+      }
+      
+      #print-statement th, #print-statement td {
+        border: 1px solid #ccc;
+        padding: 12px 10px;
+        text-align: left;
+        font-size: 13px;
+      }
+      
+      #print-statement th {
+        background-color: #f7f7f7 !important;
+        font-weight: 700;
+        border-bottom: 2px solid #aaa;
+      }
+      
+      #print-statement tr {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. The Mobile Console Interface -->
+  <div class="tracker-console">
+    
+    <!-- Logo & Settings Bar -->
+    <div class="header-row">
+      <span class="logo-text">
+        <span class="status-dot"></span> Expense Balance Tracker
+      </span>
+      <button class="btn btn-secondary" onclick="openLimitModal()" style="font-size: 0.75rem; padding: 0.4rem 0.8rem;" id="limit-btn">
+        ⚙️ Limit: ₹30,000
+      </button>
+    </div>
+
+    <!-- Remaining Balance Hero Card -->
+    <div class="balance-hero">
+      <div class="balance-title">Remaining Expense Limit</div>
+      <div class="balance-amount" id="remaining-display">₹0</div>
+
+      <div class="progress-container">
+        <div class="progress-fill" id="progress-bar" style="width: 0%"></div>
+      </div>
+
+      <div class="balance-subtext">
+        <span id="spent-display">₹0 Spent</span>
+        <span id="percent-display">0% limit used</span>
+      </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-label">Daily Safe Spend</div>
+        <div class="stat-value" id="daily-display">₹0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Spent Today</div>
+        <div class="stat-value" id="today-display">₹0</div>
+      </div>
+    </div>
+
+    <!-- Simulated PhonePe UPI Preset buttons -->
+    <div>
+      <div style="font-size: 0.72rem; color: var(--text-secondary); margin-bottom: 0.45rem; font-weight: 600;">
+        ⚡ Simulate PhonePe Alerts (Click to test)
+      </div>
+      <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
+        <button class="preset-pill" onclick="simulatePreset('Fruit Stall', 150)">Fruit Stall (₹150)</button>
+        <button class="preset-pill" onclick="simulatePreset('Zomato Delivery', 450)">Zomato (₹450)</button>
+        <button class="preset-pill" onclick="simulatePreset('Shell Petrol Pump', 1200)">Petrol pump (₹1200)</button>
+      </div>
+    </div>
+
+    <!-- Parse Notification Box -->
+    <div style="border-top: 1px solid var(--glass-border); paddingTop: 1.25rem; display: flex; flex-direction: column; gap: 1.25rem;">
+      <form onsubmit="handleSMSParse(event)" class="form-group">
+        <label class="form-label">Paste PhonePe SMS or natural statement</label>
+        <div style="display: flex; gap: 0.5rem;">
+          <input
+            type="text"
+            class="form-input"
+            id="sms-input"
+            placeholder="e.g. Paid Rs 150 to Swiggy or Zomato 450"
+            style="flex: 1;"
+            required
+          />
+          <button type="submit" class="btn btn-primary">Parse</button>
+        </div>
+      </form>
+
+      <!-- Traditional manual expense form -->
+      <form onsubmit="handleManualAdd(event)" style="display: flex; flex-direction: column; gap: 0.85rem;">
+        <div style="font-size: 0.72rem; color: var(--text-secondary); font-weight: 600;">
+          Or Enter Manually:
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <input
+              type="number"
+              step="any"
+              class="form-input"
+              id="manual-amount"
+              placeholder="Amount (₹)"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <input
+              type="text"
+              class="form-input"
+              id="manual-desc"
+              placeholder="Description"
+              required
+            />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-secondary" style="width: 100%;">
+          Add Manual Expense
+        </button>
+      </form>
+    </div>
+
+    <!-- History list & Download center -->
+    <div style="border-top: 1px solid var(--glass-border); paddingTop: 1.25rem; display: flex; flex-direction: column; gap: 0.85rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h4 style={{ fontSize: '0.95rem' }}>📋 Deduction History</h4>
+        
+        <div style="display: flex; gap: 0.3rem; align-items: center;">
+          <select
+            class="form-input"
+            id="download-cycle"
+            onchange="renderHistory()"
+            style="font-size: 0.72rem; padding: 0.2rem 0.5rem; width: 85px; height: 28px;"
+          >
+            <option value="daily">Daily</option>
+            <option value="weekly">Weekly</option>
+            <option value="monthly" selected>Monthly</option>
+            <option value="all">All</option>
+          </select>
+          <button 
+            class="btn btn-secondary" 
+            onclick="downloadExcel()"
+            style="font-size: 0.68rem; padding: 0.25rem 0.45rem; height: 28px;"
+            title="Download Excel / CSV"
+          >
+            📥 Excel
+          </button>
+          <button 
+            class="btn btn-secondary" 
+            onclick="downloadPDF()"
+            style="font-size: 0.68rem; padding: 0.25rem 0.45rem; height: 28px;"
+            title="Download PDF statement"
+          >
+            📄 PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- History Items Wrapper -->
+      <div class="history-container" id="history-list">
+        <!-- Injected by JavaScript -->
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- 2. Hidden HTML Statement Layout for Print PDF conversion -->
+  <div id="print-statement">
+    <h2 style="text-align: center; margin-bottom: 5px; font-family: var(--font-display); font-weight: 800;">
+      LEDGER EXPENSE STATEMENT
+    </h2>
+    <p style="text-align: center; size: 12px; color: #555; margin-bottom: 25px; font-family: var(--font-sans);" id="print-subtitle">
+      Statement Cycle: - | Allowance Budget Limit: - | Generated on -
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 25%;">Date & Time</th>
+          <th style="width: 40%;">Description</th>
+          <th style="width: 15%; text-align: right;">Amount</th>
+          <th style="width: 20%; text-align: right;">Running Net Balance</th>
+        </tr>
+      </thead>
+      <tbody id="print-table-body">
+        <!-- Injected by JavaScript during print execution -->
+      </tbody>
+    </table>
+
+    <div style="margin-top: 30px; text-align: right; font-size: 11px; color: #666; border-top: 1px dotted #ccc; padding-top: 10px;">
+      * Calculated chronologically starting from your allowance cap. Expense Balance Tracker.
+    </div>
+  </div>
+
+  <!-- 3. Limit Dialog Box Overlay -->
+  <div class="dialog-backdrop" id="limit-modal" style="display: none;">
+    <div class="dialog-box" onclick="event.stopPropagation()">
+      <h3 style="font-size: 1.1rem;">⚙️ Edit Expense Limit</h3>
+      
+      <form onsubmit="saveBudgetLimit(event)" style="display: flex; flex-direction: column; gap: 1rem;">
+        <div class="form-group">
+          <label class="form-label">Set Spending Limit Target (₹)</label>
+          <input
+            type="number"
+            class="form-input"
+            id="modal-limit-input"
+            placeholder="e.g. 30000"
+            required
+          />
+          <small style="color: var(--text-muted); margin-top: 0.2rem; display: block;">
+            This amount defines the strict wallet cap to prevent overspending your PhonePe bank balance.
+          </small>
+        </div>
+
+        <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
+          <button type="button" class="btn btn-secondary" onclick="closeLimitModal()">
+            Cancel
+          </button>
+          <button type="submit" class="btn btn-primary">
+            Save Limit
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Local database utilities
+    const getStoredLimit = () => {
+      const limit = localStorage.getItem('simple_budget_limit');
+      return limit ? parseFloat(limit) : 30000;
+    };
+
+    const getStoredTransactions = () => {
+      const data = localStorage.getItem('simple_transactions');
+      if (data) {
+        try {
+          return JSON.parse(data);
+        } catch (e) {
+          console.error(e);
+        }
+      }
+      
+      // Default Seed Data
+      const todayStr = new Date().toISOString().split('T')[0];
+      const getPastDateStr = (daysAgo) => {
+        const d = new Date();
+        d.setDate(d.getDate() - daysAgo);
+        return d.toISOString().split('T')[0];
+      };
+
+      const seed = [
+        { id: 'tx_seed_1', amount: 450, merchant: 'Zomato Food Order', date: getPastDateStr(1), time: '13:15' },
+        { id: 'tx_seed_2', amount: 1200, merchant: 'Shell Petrol Pump', date: getPastDateStr(2), time: '09:00' },
+        { id: 'tx_seed_3', amount: 2450, merchant: 'DMart Supermarket', date: getPastDateStr(5), time: '18:45' },
+        { id: 'tx_seed_4', amount: 380, merchant: 'Uber Cab Ride', date: todayStr, time: '08:45' },
+        { id: 'tx_seed_5', amount: 150, merchant: 'Fruit Stall', date: todayStr, time: '11:20' }
+      ];
+
+      localStorage.setItem('simple_transactions', JSON.stringify(seed));
+      return seed;
+    };
+
+    // State Variables
+    let budgetLimit = getStoredLimit();
+    let transactions = getStoredTransactions();
+
+    // ----------------------------------------------------
+    // SMS Regex Parser
+    // ----------------------------------------------------
+    const parseSMSNotification = (text) => {
+      if (!text || typeof text !== 'string') return null;
+
+      // 1. Extract Amount
+      const amountRegex = /(?:Rs\.?|INR|₹|Rs)\s*([\d,]+(?:\.\d{2})?)/i;
+      const amountMatch = text.match(amountRegex);
+      if (!amountMatch) return null;
+      
+      const amount = parseFloat(amountMatch[1].replace(/,/g, ''));
+      if (isNaN(amount)) return null;
+
+      // 2. Extract Merchant Name
+      let merchant = 'Unknown Merchant';
+      const textLower = text.toLowerCase();
+      if (textLower.includes('paid to') || textLower.includes('sent to')) {
+        const match = text.match(/(?:paid|sent) to\s+([^.\n,]+)/i);
+        if (match) merchant = match[1];
+      } else if (textLower.includes('at')) {
+        const match = text.match(/at\s+([^.\n,]+)/i);
+        if (match) merchant = match[1];
+      } else if (textLower.includes('towards')) {
+        const match = text.match(/towards\s+([^.\n,]+)/i);
+        if (match) merchant = match[1];
+      } else {
+        const words = text.split(/\s+/);
+        const amtIdx = words.findIndex(w => w.includes(amountMatch[1]));
+        if (amtIdx !== -1 && amtIdx + 2 < words.length) {
+          merchant = words.slice(amtIdx + 1, amtIdx + 3).join(' ');
+        }
+      }
+
+      // Cleanup merchant string
+      merchant = merchant.replace(/(?:vpa|upi|ref|txn|towards|paid to|sent to|at|for)\s+/gi, '');
+      merchant = merchant.replace(/[\d\-()#]/g, '').trim();
+      merchant = merchant.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ').trim();
+      merchant = merchant.replace(/\s*(?:successful|ref|via|completed|card|a\/c|bank|ac|on|date|time).*/gi, '').trim();
+
+      if (!merchant || merchant.length < 2) merchant = 'Merchant';
+
+      return {
+        id: 'tx_' + Date.now() + Math.random().toString(36).substr(2, 4),
+        amount,
+        merchant,
+        date: new Date().toISOString().split('T')[0],
+        time: new Date().toTimeString().split(' ')[0].substring(0, 5)
+      };
+    };
+
+    // ----------------------------------------------------
+    // Natural Language statement parser (e.g. "Tea 20")
+    // ----------------------------------------------------
+    const parseNLPText = (line) => {
+      if (!line || !line.trim()) return null;
+      
+      const amountMatch = line.match(/(?:rs\.?|inr|₹|rupees)?\s*([\d,]+(?:\.\d{1,2})?)\s*(?:rs\.?|inr|₹|rupees)?/i);
+      if (!amountMatch) return null;
+      
+      const amount = parseFloat(amountMatch[1].replace(/,/g, ''));
+      if (isNaN(amount) || amount <= 0) return null;
+      
+      const matchIndex = line.indexOf(amountMatch[0]);
+      const left = line.substring(0, matchIndex);
+      const right = line.substring(matchIndex + amountMatch[0].length);
+      let desc = (left + ' ' + right).trim();
+      
+      desc = desc.replace(/(?:rs\.?|inr|₹|rupees|rupee)/gi, '');
+      desc = desc.replace(/\b(?:paid|spent|bought|gave|got|for|of|to|at|with|on|from|the|a|an)\b/gi, ' ');
+      desc = desc.replace(/\s+/g, ' ').trim();
+      desc = desc.split(' ').filter(w => w.length > 0).map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ') || 'Expense';
+      
+      return {
+        id: 'tx_' + Date.now() + Math.random().toString(36).substr(2, 4),
+        amount,
+        merchant: desc,
+        date: new Date().toISOString().split('T')[0],
+        time: new Date().toTimeString().split(' ')[0].substring(0, 5)
+      };
+    };
+
+    const parseBulkNLP = (text) => {
+      const splits = text.split(/,|\n/);
+      const output = [];
+      splits.forEach((line, index) => {
+        const parsed = parseNLPText(line);
+        if (parsed) {
+          parsed.id += '_' + index;
+          output.push(parsed);
+        }
+      });
+      return output;
+    };
+
+    // ----------------------------------------------------
+    // Chronological Running Balances calculations
+    // ----------------------------------------------------
+    const getFilteredTransactions = () => {
+      // Sort oldest first
+      const sorted = [...transactions].sort((a, b) => {
+        const dComp = a.date.localeCompare(b.date);
+        if (dComp !== 0) return dComp;
+        return a.time.localeCompare(b.time);
+      });
+
+      // Calculate running balances
+      let balance = budgetLimit;
+      const withBal = sorted.map(t => {
+        balance = balance - t.amount;
+        return { ...t, netBalance: balance };
+      });
+
+      // Sort back to newest first for display purposes
+      const newestFirst = [...withBal].reverse();
+
+      // Filter by cycle
+      const cycle = document.getElementById('download-cycle').value;
+      const todayStr = new Date().toISOString().split('T')[0];
+      
+      const weekAgo = new Date();
+      weekAgo.setDate(weekAgo.getDate() - 7);
+      const weekAgoStr = weekAgo.toISOString().split('T')[0];
+      const thisMonthPrefix = new Date().toISOString().substring(0, 7);
+
+      return newestFirst.filter(t => {
+        if (cycle === 'daily') {
+          return t.date === todayStr;
+        } else if (cycle === 'weekly') {
+          return t.date >= weekAgoStr && t.date <= todayStr;
+        } else if (cycle === 'monthly') {
+          return t.date.startsWith(thisMonthPrefix);
+        }
+        return true; // all
+      });
+    };
+
+    // ----------------------------------------------------
+    // Rendering views
+    // ----------------------------------------------------
+    const renderApp = () => {
+      // Update Limit Button text
+      document.getElementById('limit-btn').innerText = `⚙️ Limit: ₹${budgetLimit.toLocaleString()}`;
+
+      // Math
+      const totalSpent = transactions.reduce((sum, t) => sum + t.amount, 0);
+      const remainingLimit = budgetLimit - totalSpent;
+      const percentUsed = budgetLimit > 0 ? Math.min(100, Math.round((totalSpent / budgetLimit) * 100)) : 0;
+
+      // Stats
+      const todayObj = new Date();
+      const totalDays = new Date(todayObj.getFullYear(), todayObj.getMonth() + 1, 0).getDate();
+      const currentDay = todayObj.getDate();
+      const remainingDays = Math.max(1, totalDays - currentDay + 1);
+      const dailySafeSpend = Math.max(0, remainingLimit / remainingDays);
+
+      const todayStr = new Date().toISOString().split('T')[0];
+      const spentToday = transactions
+        .filter(t => t.date === todayStr)
+        .reduce((sum, t) => sum + t.amount, 0);
+
+      // DOM Updates
+      const display = document.getElementById('remaining-display');
+      display.innerText = `₹${remainingLimit.toLocaleString()}`;
+      if (remainingLimit < 0) {
+        display.style.color = 'var(--accent-danger)';
+      } else {
+        display.style.color = 'var(--text-primary)';
+      }
+
+      const pBar = document.getElementById('progress-bar');
+      pBar.style.width = `${percentUsed}%`;
+      if (remainingLimit < 0) {
+        pBar.style.background = 'var(--accent-danger)';
+      } else {
+        pBar.style.background = 'linear-gradient(90deg, var(--accent-primary) 0%, var(--accent-secondary) 100%)';
+      }
+
+      document.getElementById('spent-display').innerText = `₹${totalSpent.toLocaleString()} Spent`;
+      document.getElementById('percent-display').innerText = `${percentUsed}% limit used`;
+      document.getElementById('daily-display').innerText = `₹${Math.round(dailySafeSpend).toLocaleString()}`;
+      document.getElementById('today-display').innerText = `₹${spentToday.toLocaleString()}`;
+
+      renderHistory();
+    };
+
+    const renderHistory = () => {
+      const historyList = document.getElementById('history-list');
+      const filtered = getFilteredTransactions();
+
+      if (filtered.length === 0) {
+        historyList.innerHTML = `<div style="text-align: center; padding: 1.5rem; color: var(--text-muted); font-size: 0.8rem;">No expenses in this cycle.</div>`;
+        return;
+      }
+
+      historyList.innerHTML = filtered.map(t => `
+        <div class="history-item">
+          <div class="history-details">
+            <span class="history-title">${t.merchant}</span>
+            <span class="history-subtext">${t.date} • ${t.time}</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <span class="history-amount">-₹${t.amount.toLocaleString()}</span>
+            <button class="btn btn-danger" onclick="deleteTransaction('${t.id}')">🗑️</button>
+          </div>
+        </div>
+      `).join('');
+    };
+
+    // ----------------------------------------------------
+    // Actions / Input Handlers
+    // ----------------------------------------------------
+    const saveTransactions = (newList) => {
+      transactions = newList;
+      localStorage.setItem('simple_transactions', JSON.stringify(newList));
+      renderApp();
+    };
+
+    const deleteTransaction = (id) => {
+      const filtered = transactions.filter(t => t.id !== id);
+      saveTransactions(filtered);
+    };
+
+    // Form: Manual Add
+    const handleManualAdd = (e) => {
+      e.preventDefault();
+      const amountInput = document.getElementById('manual-amount');
+      const descInput = document.getElementById('manual-desc');
+      const amount = parseFloat(amountInput.value);
+      if (isNaN(amount) || amount <= 0) return;
+
+      const newTx = {
+        id: 'tx_' + Date.now() + Math.random().toString(36).substr(2, 4),
+        amount,
+        merchant: descInput.value.trim() || 'Manual Expense',
+        date: new Date().toISOString().split('T')[0],
+        time: new Date().toTimeString().split(' ')[0].substring(0, 5)
+      };
+
+      saveTransactions([newTx, ...transactions]);
+      amountInput.value = '';
+      descInput.value = '';
+    };
+
+    // Form: SMS Notification Paste
+    const handleSMSParse = (e) => {
+      e.preventDefault();
+      const smsInput = document.getElementById('sms-input');
+      const text = smsInput.value.trim();
+      if (!text) return;
+
+      let parsed = parseSMSNotification(text);
+      if (!parsed) {
+        const bulk = parseBulkNLP(text);
+        if (bulk.length > 0) {
+          saveTransactions([...bulk, ...transactions]);
+          smsInput.value = '';
+          return;
+        }
+      }
+
+      if (parsed) {
+        saveTransactions([parsed, ...transactions]);
+        smsInput.value = '';
+      } else {
+        alert("Could not parse transaction amount. Try: 'Zomato 450' or paste a PhonePe/UPI SMS message.");
+      }
+    };
+
+    // Simulated Preset click
+    const simulatePreset = (merchant, amount) => {
+      const newTx = {
+        id: 'tx_' + Date.now() + Math.random().toString(36).substr(2, 4),
+        amount,
+        merchant,
+        date: new Date().toISOString().split('T')[0],
+        time: new Date().toTimeString().split(' ')[0].substring(0, 5)
+      };
+      saveTransactions([newTx, ...transactions]);
+    };
+
+    // Limit modal handlers
+    const openLimitModal = () => {
+      document.getElementById('modal-limit-input').value = budgetLimit;
+      document.getElementById('limit-modal').style.display = 'flex';
+    };
+
+    const closeLimitModal = () => {
+      document.getElementById('limit-modal').style.display = 'none';
+    };
+
+    const saveBudgetLimit = (e) => {
+      e.preventDefault();
+      const input = document.getElementById('modal-limit-input');
+      const newLimit = parseFloat(input.value);
+      if (isNaN(newLimit) || newLimit <= 0) return;
+
+      budgetLimit = newLimit;
+      localStorage.setItem('simple_budget_limit', newLimit.toString());
+      closeLimitModal();
+      renderApp();
+    };
+
+    // ----------------------------------------------------
+    // Excel & PDF Downloads
+    // ----------------------------------------------------
+    const downloadExcel = () => {
+      const targets = getFilteredTransactions();
+      if (targets.length === 0) {
+        alert("No expenses recorded in the selected cycle.");
+        return;
+      }
+
+      // Chronological order (oldest first) is standard for running balance statements
+      const oldestFirst = [...targets].reverse();
+
+      const headers = ['Date', 'Time', 'Description', 'Amount (INR)', 'Running Net Balance (INR)'];
+      const rows = oldestFirst.map(t => [
+        t.date,
+        t.time,
+        `"${t.merchant.replace(/"/g, '""')}"`,
+        t.amount,
+        t.netBalance
+      ]);
+
+      const csvContent = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      
+      const link = document.createElement("a");
+      link.setAttribute("href", url);
+      link.setAttribute("download", `statement_${document.getElementById('download-cycle').value}_${new Date().toISOString().split('T')[0]}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    };
+
+    const downloadPDF = () => {
+      const targets = getFilteredTransactions();
+      if (targets.length === 0) {
+        alert("No expenses recorded in the selected cycle.");
+        return;
+      }
+
+      const cycle = document.getElementById('download-cycle').value;
+      const todayStr = new Date().toISOString().split('T')[0];
+
+      // Update print title details
+      document.getElementById('print-subtitle').innerHTML = `
+        Statement Cycle: <strong>${cycle.toUpperCase()}</strong> | 
+        Allowance Budget Limit: <strong>₹${budgetLimit.toLocaleString()}</strong> | 
+        Generated on ${new Date().toLocaleDateString()}
+      `;
+
+      // Sort chronological (oldest first)
+      const oldestFirst = [...targets].reverse();
+
+      // Populate print statement table body
+      const tbody = document.getElementById('print-table-body');
+      tbody.innerHTML = oldestFirst.map(t => `
+        <tr>
+          <td>${t.date} ${t.time}</td>
+          <td style="font-weight: 500;">${t.merchant}</td>
+          <td style="text-align: right; color: #ef4444;">-₹${t.amount.toLocaleString()}</td>
+          <td style="text-align: right; font-weight: 600;">₹${t.netBalance.toLocaleString()}</td>
+        </tr>
+      `).join('');
+
+      // Open print window
+      window.print();
+    };
+
+    // Close modal when backdrop clicked
+    document.getElementById('limit-modal').addEventListener('click', closeLimitModal);
+
+    // Initial render
+    renderApp();
+  </script>
+</body>
 </html>
